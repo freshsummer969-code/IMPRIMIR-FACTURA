@@ -11,223 +11,338 @@
   --dark: #123b32;
   --green: #16845b;
   --lime: #c9ed72;
-  --bg: #f3f7f4;
-  --white: #ffffff;
-  --text: #20332c;
+  --light: #f3f8f4;
+  --text: #263b32;
   --muted: #718078;
-  --red: #d95d4f;
-  --blue: #3978b8;
+  --white: #ffffff;
+  --red: #d94b4b;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  padding: 25px;
+  background: #edf2ee;
   font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
 }
 
 .container {
-  width: min(1100px, 94%);
-  margin: 28px auto;
+  max-width: 1050px;
+  margin: auto;
 }
+
+/* ENCABEZADO */
 
 .header {
-  background: linear-gradient(120deg, #123b32, #197653);
+  background: linear-gradient(120deg, #123b32, #16845b);
   color: white;
-  border-radius: 22px;
-  padding: 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #123b3220;
 }
 
-.brand {
-  font-size: 27px;
+.header h1 {
+  margin: 0;
+  font-size: 30px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
-.subtitle {
-  color: #c9edda;
-  font-size: 12px;
-  margin-top: 7px;
-  letter-spacing: 2px;
+.header p {
+  margin: 8px 0 0;
+  opacity: .85;
+  font-size: 14px;
 }
 
-.tag {
-  background: var(--lime);
+/* BOTÓN PDF */
+
+.pdf-button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20px 0;
+}
+
+.pdf-button {
+  background: linear-gradient(120deg, #123b32, #16845b);
+  color: white;
+  border: none;
+  padding: 15px 23px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #123b3230;
+  transition: .2s;
+}
+
+.pdf-button:hover {
+  transform: translateY(-2px);
+  background: #16845b;
+}
+
+.pdf-button:active {
+  transform: scale(.97);
+}
+
+/* PERIODO */
+
+.period-card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px #123b3210;
+}
+
+.section-title {
   color: var(--dark);
-  padding: 9px 15px;
-  border-radius: 30px;
-  font-weight: bold;
-  font-size: 11px;
+  font-size: 15px;
+  font-weight: 900;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
 }
 
 .period {
   display: flex;
-  gap: 12px;
-  margin: 20px 0;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
-.period-card {
-  background: white;
-  padding: 16px 20px;
-  border-radius: 14px;
+.period-item {
   flex: 1;
   min-width: 180px;
-  box-shadow: 0 3px 12px #163b3210;
 }
 
-.label {
-  font-size: 11px;
+.period-item span {
+  display: block;
   color: var(--muted);
-  font-weight: bold;
-  letter-spacing: .7px;
+  font-size: 12px;
+  margin-bottom: 6px;
 }
 
-.period-value {
-  font-size: 17px;
-  font-weight: bold;
-  margin-top: 7px;
+.period-item strong {
+  font-size: 18px;
+  color: var(--dark);
 }
 
-.section-title {
-  font-size: 17px;
-  font-weight: 800;
-  margin: 28px 0 14px;
-}
+/* TARJETAS FINANCIERAS */
 
-.cards {
+.summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .card {
   background: white;
-  padding: 20px;
-  border-radius: 16px;
-  box-shadow: 0 3px 12px #163b3210;
-  border-bottom: 4px solid var(--green);
+  padding: 23px;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px #123b3210;
+  border-left: 5px solid var(--green);
 }
 
-.card.red { border-color: var(--red); }
-.card.blue { border-color: var(--blue); }
-.card.dark { border-color: var(--dark); }
+.card.total-ingreso {
+  border-left-color: #16845b;
+}
+
+.card.total-egreso {
+  border-left-color: var(--red);
+}
+
+.card.total-caja {
+  border-left-color: #d4a72c;
+}
+
+.card.total-cuenta {
+  border-left-color: #3979c7;
+}
+
+.card-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+}
 
 .card-value {
-  font-size: 23px;
-  font-weight: 900;
   margin-top: 12px;
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--dark);
   overflow-wrap: anywhere;
 }
+
+/* MOVIMIENTOS */
 
 .movements {
   background: white;
-  border-radius: 18px;
-  padding: 22px;
-  box-shadow: 0 3px 12px #163b3210;
+  padding: 24px;
+  border-radius: 17px;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px #123b3210;
 }
 
-.movement {
+.movement-row {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid #edf1ee;
-  font-size: 14px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1ed;
+  gap: 15px;
 }
 
-.movement:last-child { border: 0; }
+.movement-row:last-child {
+  border-bottom: none;
+}
 
-.movement strong { text-align: right; }
+.movement-name {
+  font-size: 14px;
+  font-weight: 700;
+}
 
-.positive { color: var(--green); }
-.negative { color: var(--red); }
+.movement-value {
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.positive {
+  color: var(--green);
+}
+
+.negative {
+  color: var(--red);
+}
+
+/* PRODUCTOS */
 
 .products {
   background: white;
-  padding: 22px;
-  border-radius: 18px;
-  box-shadow: 0 3px 12px #163b3210;
+  padding: 24px;
+  border-radius: 17px;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px #123b3210;
 }
 
-.product {
+.product-row {
+  margin: 18px 0;
+}
+
+.product-info {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 17px 0;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
-.rank {
-  background: #e6f3e9;
-  color: var(--green);
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  font-weight: 900;
-}
-
-.product-info { flex: 1; min-width: 0; }
-
-.product-name {
-  font-size: 14px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.bar-bg {
-  height: 8px;
-  background: #edf2ee;
+.bar-background {
+  height: 11px;
+  background: #eaf1eb;
   border-radius: 20px;
-  margin-top: 8px;
   overflow: hidden;
 }
 
 .bar {
   height: 100%;
-  background: linear-gradient(90deg, #16845b, #a7d65c);
+  background: linear-gradient(90deg, #16845b, #c9ed72);
   border-radius: 20px;
+  width: 0;
+  transition: width .5s;
 }
 
-.quantity {
-  font-size: 12px;
-  font-weight: bold;
-  white-space: nowrap;
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+  font-size: 13px;
 }
+
+/* PIE */
 
 .footer {
   text-align: center;
-  color: var(--muted);
+  color: #89958e;
   font-size: 11px;
-  padding: 30px 10px;
+  padding: 25px 0 10px;
 }
 
-.error {
-  display: none;
-  background: #fff0ed;
-  color: #9c3328;
-  padding: 14px;
-  border-radius: 12px;
-  margin-top: 15px;
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .header {
+    padding: 23px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-value {
+    font-size: 24px;
+  }
+
+  .pdf-button-container {
+    justify-content: center;
+  }
+
+  .pdf-button {
+    width: 100%;
+  }
 }
 
-@media(max-width:750px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .card { padding: 16px; }
-  .card-value { font-size: 19px; }
-  .header { padding: 22px; }
-}
+/* IMPRESIÓN PDF */
 
-@media(max-width:380px) {
-  .cards { grid-template-columns: 1fr; }
+@media print {
+  body {
+    background: white;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .pdf-button-container {
+    display: none !important;
+  }
+
+  .header,
+  .card,
+  .movements,
+  .products,
+  .period-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .footer {
+    padding-bottom: 0;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
 }
 </style>
 </head>
@@ -237,210 +352,241 @@ body {
 <div class="container">
 
   <header class="header">
-    <div>
-      <div class="brand">FRESH SUMMER</div>
-      <div class="subtitle">PANEL DE CONTROL · REPORTE FINANCIERO</div>
-    </div>
-    <div class="tag">REPORTE DE VENTAS</div>
+    <h1>FRESH SUMMER</h1>
+    <p>Panel de control · Reporte financiero</p>
   </header>
 
-  <div class="period">
-    <div class="period-card">
-      <div class="label">FECHA INICIAL</div>
-      <div class="period-value" id="inicio">--</div>
-    </div>
-    <div class="period-card">
-      <div class="label">FECHA FINAL</div>
-      <div class="period-value" id="fin">--</div>
-    </div>
+  <!-- BOTÓN DESCARGAR PDF -->
+  <div class="pdf-button-container">
+    <button class="pdf-button" onclick="descargarPDF()">
+      ↓ DESCARGAR REPORTE PDF
+    </button>
   </div>
 
-  <div class="section-title">Resumen financiero</div>
+  <!-- PERIODO -->
+  <section class="period-card">
+    <h2 class="section-title">Periodo del reporte</h2>
 
-  <div class="cards">
-    <div class="card">
-      <div class="label">INGRESO TOTAL</div>
-      <div class="card-value positive" id="ingreso">$0</div>
+    <div class="period">
+      <div class="period-item">
+        <span>Fecha inicial</span>
+        <strong id="inicio">---</strong>
+      </div>
+
+      <div class="period-item">
+        <span>Fecha final</span>
+        <strong id="fin">---</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUMEN FINANCIERO -->
+  <div class="summary-grid">
+
+    <div class="card total-ingreso">
+      <div class="card-label">Ingreso total</div>
+      <div class="card-value" id="ingreso">$0</div>
     </div>
 
-    <div class="card red">
-      <div class="label">EGRESO TOTAL</div>
-      <div class="card-value negative" id="egreso">$0</div>
+    <div class="card total-egreso">
+      <div class="card-label">Egreso total</div>
+      <div class="card-value" id="egreso">$0</div>
     </div>
 
-    <div class="card dark">
-      <div class="label">TOTAL EN CAJA</div>
+    <div class="card total-caja">
+      <div class="card-label">Total en caja</div>
       <div class="card-value" id="caja">$0</div>
     </div>
 
-    <div class="card blue">
-      <div class="label">TOTAL EN CUENTA</div>
+    <div class="card total-cuenta">
+      <div class="card-label">Total en cuenta</div>
       <div class="card-value" id="cuenta">$0</div>
     </div>
+
   </div>
 
-  <div class="section-title">Detalle de movimientos</div>
+  <!-- DETALLE DE MOVIMIENTOS -->
+  <section class="movements">
+    <h2 class="section-title">Detalle de movimientos</h2>
 
-  <div class="movements">
-    <div class="movement">
-      <span>Ingreso por transferencia</span>
-      <strong class="positive" id="ingresoTransferencia">$0</strong>
+    <div class="movement-row">
+      <span class="movement-name">Ingreso por transferencia</span>
+      <strong class="movement-value positive" id="ingresoTransferencia">$0</strong>
     </div>
 
-    <div class="movement">
-      <span>Ingreso en efectivo</span>
-      <strong class="positive" id="ingresoEfectivo">$0</strong>
+    <div class="movement-row">
+      <span class="movement-name">Ingreso en efectivo</span>
+      <strong class="movement-value positive" id="ingresoEfectivo">$0</strong>
     </div>
 
-    <div class="movement">
-      <span>Egreso por transferencia</span>
-      <strong class="negative" id="egresoTransferencia">$0</strong>
+    <div class="movement-row">
+      <span class="movement-name">Egreso por transferencia</span>
+      <strong class="movement-value negative" id="egresoTransferencia">$0</strong>
     </div>
 
-    <div class="movement">
-      <span>Egreso en efectivo</span>
-      <strong class="negative" id="egresoEfectivo">$0</strong>
+    <div class="movement-row">
+      <span class="movement-name">Egreso en efectivo</span>
+      <strong class="movement-value negative" id="egresoEfectivo">$0</strong>
     </div>
-  </div>
+  </section>
 
-  <div class="section-title">Los 5 productos más vendidos</div>
-
-  <div class="products" id="productos">
-    <div style="color:#718078;text-align:center;padding:15px">
-      No se han recibido datos de productos.
+  <!-- TOP 5 PRODUCTOS -->
+  <section class="products">
+    <h2 class="section-title">TOP 5 productos más vendidos</h2>
+    <div id="listaProductos">
+      <div class="empty">No hay información de productos disponible.</div>
     </div>
-  </div>
+  </section>
 
-  <div class="error" id="error">
-    Faltan algunos datos del reporte. Verifica los parámetros enviados desde AppSheet.
-  </div>
-
-  <div class="footer">
-    FRESH SUMMER · REPORTE ADMINISTRATIVO<br>
-    Información generada desde el sistema de ventas.
-  </div>
+  <footer class="footer">
+    FRESH SUMMER · Reporte financiero
+  </footer>
 
 </div>
 
 <script>
+/* LEER PARÁMETROS DE APPSHEET */
+
 const params = new URLSearchParams(window.location.search);
 
-function get(key) {
-  return params.get(key) || "0";
+function get(parametro, defecto = "0") {
+  return params.has(parametro)
+    ? params.get(parametro)
+    : defecto;
 }
 
-function number(key) {
-  const value = Number(get(key).replace(/[^0-9.-]/g, ""));
-  return Number.isFinite(value) ? value : 0;
-}
+/* FORMATO MONEDA */
 
-function money(value) {
-  return "$" + Number(value).toLocaleString("es-CO", {
+function money(valor) {
+  const numero = Number(
+    String(valor).replace(/[^0-9.-]/g, "")
+  ) || 0;
+
+  return "$" + numero.toLocaleString("es-CO", {
     maximumFractionDigits: 0
   });
 }
 
-function showDate(key) {
-  const value = params.get(key);
-  if (!value) return "--";
+/* FORMATO FECHAS */
 
-  const parts = value.split("-");
-  if (parts.length === 3) {
-    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+function showDate(fecha) {
+  if (!fecha || fecha === "---") return "---";
+
+  const partes = fecha.split("-");
+
+  if (partes.length === 3) {
+    return partes[2] + "/" + partes[1] + "/" + partes[0];
   }
-  return value;
+
+  return fecha;
 }
+
+/* CARGAR DATOS FINANCIEROS */
 
 document.getElementById("inicio").textContent =
-  showDate("inicio");
+  showDate(get("inicio", "---"));
 
 document.getElementById("fin").textContent =
-  showDate("fin");
+  showDate(get("fin", "---"));
 
-const ingreso = number("ingreso");
-const egreso = number("egreso");
-const ingresoEfectivo = number("ingreso_efectivo");
-const ingresoTransferencia = number("ingreso_transferencia");
-const egresoEfectivo = number("egreso_efectivo");
-const egresoTransferencia = number("egreso_transferencia");
-const caja = number("caja");
-const cuenta = number("cuenta");
+document.getElementById("ingreso").textContent =
+  money(get("ingreso"));
 
-document.getElementById("ingreso").textContent = money(ingreso);
-document.getElementById("egreso").textContent = money(egreso);
-document.getElementById("caja").textContent = money(caja);
-document.getElementById("cuenta").textContent = money(cuenta);
+document.getElementById("egreso").textContent =
+  money(get("egreso"));
 
-document.getElementById("ingresoEfectivo").textContent =
-  money(ingresoEfectivo);
+document.getElementById("caja").textContent =
+  money(get("caja"));
+
+document.getElementById("cuenta").textContent =
+  money(get("cuenta"));
 
 document.getElementById("ingresoTransferencia").textContent =
-  money(ingresoTransferencia);
+  money(get("ingreso_transferencia"));
 
-document.getElementById("egresoEfectivo").textContent =
-  money(egresoEfectivo);
+document.getElementById("ingresoEfectivo").textContent =
+  money(get("ingreso_efectivo"));
 
 document.getElementById("egresoTransferencia").textContent =
-  money(egresoTransferencia);
+  money(get("egreso_transferencia"));
 
-const productos = [];
+document.getElementById("egresoEfectivo").textContent =
+  money(get("egreso_efectivo"));
+
+/* TOP 5 PRODUCTOS */
+
+const lista = document.getElementById("listaProductos");
+lista.innerHTML = "";
+
+let productos = [];
 
 for (let i = 1; i <= 5; i++) {
-  const nombre = params.get("producto" + i);
-  const cantidad = Number(params.get("cantidad" + i) || 0);
+  const nombre = get("producto" + i, "");
+  const cantidad = Number(get("cantidad" + i, "0")) || 0;
 
-  if (nombre) {
-    productos.push({ nombre, cantidad });
+  if (nombre && nombre !== "---" && cantidad > 0) {
+    productos.push({
+      nombre: nombre,
+      cantidad: cantidad
+    });
   }
 }
 
-const contenedor = document.getElementById("productos");
-contenedor.innerHTML = "";
-
 if (productos.length === 0) {
-  contenedor.innerHTML =
-    '<div style="color:#718078;text-align:center;padding:15px">Los productos se mostrarán cuando AppSheet envíe el ranking.</div>';
+  lista.innerHTML =
+    '<div class="empty">No hay información de productos disponible.</div>';
 } else {
-  const maximo = Math.max(...productos.map(p => p.cantidad), 1);
+  const maximo = Math.max(...productos.map(p => p.cantidad));
 
-  productos.forEach((producto, index) => {
+  productos.forEach((producto, indice) => {
     const porcentaje = (producto.cantidad / maximo) * 100;
 
     const fila = document.createElement("div");
-    fila.className = "product";
-
-    const rango = document.createElement("div");
-    rango.className = "rank";
-    rango.textContent = index + 1;
+    fila.className = "product-row";
 
     const info = document.createElement("div");
     info.className = "product-info";
 
-    const nombre = document.createElement("div");
-    nombre.className = "product-name";
-    nombre.textContent = producto.nombre;
+    const nombre = document.createElement("span");
+    nombre.textContent = (indice + 1) + ". " + producto.nombre;
+
+    const cantidad = document.createElement("strong");
+    cantidad.textContent = producto.cantidad.toLocaleString("es-CO") + " unidades";
+
+    info.appendChild(nombre);
+    info.appendChild(cantidad);
 
     const fondo = document.createElement("div");
-    fondo.className = "bar-bg";
+    fondo.className = "bar-background";
 
     const barra = document.createElement("div");
     barra.className = "bar";
     barra.style.width = porcentaje + "%";
 
     fondo.appendChild(barra);
-    info.appendChild(nombre);
-    info.appendChild(fondo);
-
-    const cantidad = document.createElement("div");
-    cantidad.className = "quantity";
-    cantidad.textContent = producto.cantidad + " unidades";
-
-    fila.appendChild(rango);
     fila.appendChild(info);
-    fila.appendChild(cantidad);
-
-    contenedor.appendChild(fila);
+    fila.appendChild(fondo);
+    lista.appendChild(fila);
   });
+}
+
+/* DESCARGAR / GUARDAR PDF */
+
+function descargarPDF() {
+  const fechaInicio = document.getElementById("inicio").textContent;
+  const fechaFin = document.getElementById("fin").textContent;
+
+  const tituloOriginal = document.title;
+
+  document.title = "Reporte_Fresh_Summer_" +
+    fechaInicio.replaceAll("/", "-") + "_al_" +
+    fechaFin.replaceAll("/", "-");
+
+  window.print();
+
+  setTimeout(function() {
+    document.title = tituloOriginal;
+  }, 1000);
 }
 </script>
 
