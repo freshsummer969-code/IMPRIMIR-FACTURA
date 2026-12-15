@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte Fresh Summer</title>
+
+<style>
+:root {
+  --dark: #123b32;
+  --green: #16845b;
+  --lime: #c9ed72;
+  --bg: #f3f7f4;
+  --white: #ffffff;
+  --text: #20332c;
+  --muted: #718078;
+  --red: #d95d4f;
+  --blue: #3978b8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: min(1100px, 94%);
+  margin: 28px auto;
+}
+
+.header {
+  background: linear-gradient(120deg, #123b32, #197653);
+  color: white;
+  border-radius: 22px;
+  padding: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #c9edda;
+  font-size: 12px;
+  margin-top: 7px;
+  letter-spacing: 2px;
+}
+
+.tag {
+  background: var(--lime);
+  color: var(--dark);
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.period {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.period-card {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 14px;
+  flex: 1;
+  min-width: 180px;
+  box-shadow: 0 3px 12px #163b3210;
+}
+
+.label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: bold;
+  letter-spacing: .7px;
+}
+
+.period-value {
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 7px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 28px 0 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #163b3210;
+  border-bottom: 4px solid var(--green);
+}
+
+.card.red { border-color: var(--red); }
+.card.blue { border-color: var(--blue); }
+.card.dark { border-color: var(--dark); }
+
+.card-value {
+  font-size: 23px;
+  font-weight: 900;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.movements {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 3px 12px #163b3210;
+}
+
+.movement {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf1ee;
+  font-size: 14px;
+}
+
+.movement:last-child { border: 0; }
+
+.movement strong { text-align: right; }
+
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+
+.products {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px #163b3210;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 17px 0;
+}
+
+.rank {
+  background: #e6f3e9;
+  color: var(--green);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-weight: 900;
+}
+
+.product-info { flex: 1; min-width: 0; }
+
+.product-name {
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.bar-bg {
+  height: 8px;
+  background: #edf2ee;
+  border-radius: 20px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #16845b, #a7d65c);
+  border-radius: 20px;
+}
+
+.quantity {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 30px 10px;
+}
+
+.error {
+  display: none;
+  background: #fff0ed;
+  color: #9c3328;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+@media(max-width:750px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 16px; }
+  .card-value { font-size: 19px; }
+  .header { padding: 22px; }
+}
+
+@media(max-width:380px) {
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div>
+      <div class="brand">FRESH SUMMER</div>
+      <div class="subtitle">PANEL DE CONTROL · REPORTE FINANCIERO</div>
+    </div>
+    <div class="tag">REPORTE DE VENTAS</div>
+  </header>
+
+  <div class="period">
+    <div class="period-card">
+      <div class="label">FECHA INICIAL</div>
+      <div class="period-value" id="inicio">--</div>
+    </div>
+    <div class="period-card">
+      <div class="label">FECHA FINAL</div>
+      <div class="period-value" id="fin">--</div>
+    </div>
+  </div>
+
+  <div class="section-title">Resumen financiero</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">INGRESO TOTAL</div>
+      <div class="card-value positive" id="ingreso">$0</div>
+    </div>
+
+    <div class="card red">
+      <div class="label">EGRESO TOTAL</div>
+      <div class="card-value negative" id="egreso">$0</div>
+    </div>
+
+    <div class="card dark">
+      <div class="label">TOTAL EN CAJA</div>
+      <div class="card-value" id="caja">$0</div>
+    </div>
+
+    <div class="card blue">
+      <div class="label">TOTAL EN CUENTA</div>
+      <div class="card-value" id="cuenta">$0</div>
+    </div>
+  </div>
+
+  <div class="section-title">Detalle de movimientos</div>
+
+  <div class="movements">
+    <div class="movement">
+      <span>Ingreso por transferencia</span>
+      <strong class="positive" id="ingresoTransferencia">$0</strong>
+    </div>
+
+    <div class="movement">
+      <span>Ingreso en efectivo</span>
+      <strong class="positive" id="ingresoEfectivo">$0</strong>
+    </div>
+
+    <div class="movement">
+      <span>Egreso por transferencia</span>
+      <strong class="negative" id="egresoTransferencia">$0</strong>
+    </div>
+
+    <div class="movement">
+      <span>Egreso en efectivo</span>
+      <strong class="negative" id="egresoEfectivo">$0</strong>
+    </div>
+  </div>
+
+  <div class="section-title">Los 5 productos más vendidos</div>
+
+  <div class="products" id="productos">
+    <div style="color:#718078;text-align:center;padding:15px">
+      No se han recibido datos de productos.
+    </div>
+  </div>
+
+  <div class="error" id="error">
+    Faltan algunos datos del reporte. Verifica los parámetros enviados desde AppSheet.
+  </div>
+
+  <div class="footer">
+    FRESH SUMMER · REPORTE ADMINISTRATIVO<br>
+    Información generada desde el sistema de ventas.
+  </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+function get(key) {
+  return params.get(key) || "0";
+}
+
+function number(key) {
+  const value = Number(get(key).replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(value) ? value : 0;
+}
+
+function money(value) {
+  return "$" + Number(value).toLocaleString("es-CO", {
+    maximumFractionDigits: 0
+  });
+}
+
+function showDate(key) {
+  const value = params.get(key);
+  if (!value) return "--";
+
+  const parts = value.split("-");
+  if (parts.length === 3) {
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+  return value;
+}
+
+document.getElementById("inicio").textContent =
+  showDate("inicio");
+
+document.getElementById("fin").textContent =
+  showDate("fin");
+
+const ingreso = number("ingreso");
+const egreso = number("egreso");
+const ingresoEfectivo = number("ingreso_efectivo");
+const ingresoTransferencia = number("ingreso_transferencia");
+const egresoEfectivo = number("egreso_efectivo");
+const egresoTransferencia = number("egreso_transferencia");
+const caja = number("caja");
+const cuenta = number("cuenta");
+
+document.getElementById("ingreso").textContent = money(ingreso);
+document.getElementById("egreso").textContent = money(egreso);
+document.getElementById("caja").textContent = money(caja);
+document.getElementById("cuenta").textContent = money(cuenta);
+
+document.getElementById("ingresoEfectivo").textContent =
+  money(ingresoEfectivo);
+
+document.getElementById("ingresoTransferencia").textContent =
+  money(ingresoTransferencia);
+
+document.getElementById("egresoEfectivo").textContent =
+  money(egresoEfectivo);
+
+document.getElementById("egresoTransferencia").textContent =
+  money(egresoTransferencia);
+
+const productos = [];
+
+for (let i = 1; i <= 5; i++) {
+  const nombre = params.get("producto" + i);
+  const cantidad = Number(params.get("cantidad" + i) || 0);
+
+  if (nombre) {
+    productos.push({ nombre, cantidad });
+  }
+}
+
+const contenedor = document.getElementById("productos");
+contenedor.innerHTML = "";
+
+if (productos.length === 0) {
+  contenedor.innerHTML =
+    '<div style="color:#718078;text-align:center;padding:15px">Los productos se mostrarán cuando AppSheet envíe el ranking.</div>';
+} else {
+  const maximo = Math.max(...productos.map(p => p.cantidad), 1);
+
+  productos.forEach((producto, index) => {
+    const porcentaje = (producto.cantidad / maximo) * 100;
+
+    const fila = document.createElement("div");
+    fila.className = "product";
+
+    const rango = document.createElement("div");
+    rango.className = "rank";
+    rango.textContent = index + 1;
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const nombre = document.createElement("div");
+    nombre.className = "product-name";
+    nombre.textContent = producto.nombre;
+
+    const fondo = document.createElement("div");
+    fondo.className = "bar-bg";
+
+    const barra = document.createElement("div");
+    barra.className = "bar";
+    barra.style.width = porcentaje + "%";
+
+    fondo.appendChild(barra);
+    info.appendChild(nombre);
+    info.appendChild(fondo);
+
+    const cantidad = document.createElement("div");
+    cantidad.className = "quantity";
+    cantidad.textContent = producto.cantidad + " unidades";
+
+    fila.appendChild(rango);
+    fila.appendChild(info);
+    fila.appendChild(cantidad);
+
+    contenedor.appendChild(fila);
+  });
+}
+</script>
+
+</body>
+</html>
